@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mysearch"
+version = "0.1.0"
+description = "Local full-text search engine for Markdown and text files, ranked with BM25."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Azizbek Ravshanov" }]
+keywords = ["search", "full-text", "bm25", "inverted-index", "cli"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+mysearch = "mysearch.cli:main"
+
+[project.urls]
+Repository = "https://github.com/clwnaaaw/mysearch"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
